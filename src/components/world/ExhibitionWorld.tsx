@@ -5,44 +5,33 @@ import profile from '../../data/profile';
 import ExhibitionHall from './ExhibitionHall';
 import CameraRig from '../lens/CameraRig';
 import ProximityField from '../lens/ProximityField';
-import ChapterAirMotion from '../chapters/ChapterAirMotion';
-import ChapterAssetMatrix from '../chapters/ChapterAssetMatrix';
-import ChapterSwapAlign from '../chapters/ChapterSwapAlign';
-import ChapterCodeCore from '../chapters/ChapterCodeCore';
+import ProjectShowcase from '../projects/ProjectShowcase';
 import PostFX from './PostFX';
 
 function WorldContent() {
   const scrollProgress = useExhibitionStore((s) => s.scrollProgress);
+  const chapterIndex = useExhibitionStore((s) => s.chapterIndex);
   const theme = profile.labTheme;
+
+  // Get active project theme for dynamic lighting
+  const activeProject = chapterIndex >= 2 && chapterIndex <= 5
+    ? profile.projects[chapterIndex - 2]
+    : null;
+  const activePalette = activeProject?.palette || theme;
 
   return (
     <>
       <color attach="background" args={[theme.surface]} />
-      <fog attach="fog" args={[theme.fog, 7, 28]} />
-      <ambientLight intensity={0.86} />
-      <directionalLight position={[3.2, 5.2, 5.5]} intensity={1.45} color="#fff8ee" />
-      <pointLight position={[-3.4, 2.3, -3.8]} intensity={5.5} color={theme.energy} />
-      <pointLight position={[3.4, 2.1, -11]} intensity={4.6} color={theme.scan} />
+      <fog attach="fog" args={[theme.fog, 8, 32]} />
+      <ambientLight intensity={0.75} />
+      <directionalLight position={[3.2, 5.2, 5.5]} intensity={1.2} color="#fff8ee" />
+      <pointLight position={[-3.4, 2.3, -3.8]} intensity={4.5} color={activePalette.energy} />
+      <pointLight position={[3.4, 2.1, -11]} intensity={3.8} color={activePalette.scan} />
 
       <ExhibitionHall theme={theme} />
       <ProximityField theme={theme} />
-      <CameraRig intensity={1} />
-
-      {profile.projects.map((project, index) => {
-        if (project.slug === 'air-motion') {
-          return <ChapterAirMotion key={project.slug} project={project} index={index} scrollProgress={scrollProgress} />;
-        }
-        if (project.slug === 'asset-library') {
-          return <ChapterAssetMatrix key={project.slug} project={project} index={index} scrollProgress={scrollProgress} />;
-        }
-        if (project.slug === 'character-swap') {
-          return <ChapterSwapAlign key={project.slug} project={project} index={index} scrollProgress={scrollProgress} />;
-        }
-        if (project.slug === 'rasengan') {
-          return <ChapterCodeCore key={project.slug} project={project} index={index} scrollProgress={scrollProgress} />;
-        }
-        return null;
-      })}
+      <CameraRig intensity={0.6} />
+      <ProjectShowcase />
 
       <PostFX />
     </>

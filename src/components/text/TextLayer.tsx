@@ -6,35 +6,32 @@ const TextLayer = forwardRef<HTMLDivElement>(function TextLayer(_, ref) {
 
   return (
     <div ref={ref} className="editorial-scroll">
-      {/* Hero */}
-      <section className="hero-chapter stage-chapter" data-station-caption data-chapter="hero">
-        <div className="hero-caption station-caption">
-          <div className="hero-lockup">
+      {/* Hero - with trail zone */}
+      <section className="hero-chapter stage-chapter" data-chapter="hero">
+        <div className="hero-trail-zone" data-trail-zone>
+          <div className="hero-caption">
             <div className="hero-portrait">
               <img src={avatar} alt={name} loading="eager" />
             </div>
-            <div>
-              <p className="hero-kicker">{role}</p>
-              <h1 data-split-title>{name}</h1>
+            <p className="hero-kicker">{role}</p>
+            <h1 data-split-title>{name}</h1>
+            <p className="chapter-body">{bio}</p>
+            <div className="chapter-meta">
+              <span>{social.xiaohongshu}</span>
+              <span>{social.netease}</span>
             </div>
-          </div>
-          <p className="chapter-body">{bio}</p>
-          <div className="chapter-meta">
-            <span>{social.xiaohongshu}</span>
-            <br />
-            <span>{social.netease}</span>
           </div>
         </div>
       </section>
 
       {/* About */}
       <section className="stage-chapter" data-station-caption data-chapter="about">
-        <div className="about-caption station-caption" style={{ '--accent': 'var(--theme-energy)' } as React.CSSProperties}>
+        <div className="about-caption station-caption">
           <p className="chapter-eyebrow">About</p>
           <h2 data-split-title>方法论</h2>
           <p className="chapter-body">
-            非科班出身，靠自学建立完整的 AI 视频创作体系。{'\n'}
-            持续追踪 GPTImage2、可灵、Runway 等模型迭代，第一时间验证并落地到新工作流。{'\n'}
+            非科班出身，靠自学建立完整的 AI 视频创作体系。
+            持续追踪 GPTImage2、可灵、Runway 等模型迭代，第一时间验证并落地到新工作流。
             擅长将复杂 AI 工具链拆解为可复用的 ComfyUI / Runninghub 工作流，降低创作门槛。
           </p>
           <div className="scroll-event">
@@ -47,23 +44,19 @@ const TextLayer = forwardRef<HTMLDivElement>(function TextLayer(_, ref) {
       {projects.map((project, index) => (
         <section
           key={project.slug}
-          className={`lab-section stage-chapter ${index % 2 === 0 ? 'caption-left' : 'caption-right'}`}
+          className={`lab-section stage-chapter ${project.layoutMode}`}
           data-station-caption
           data-chapter={project.slug}
-          style={{
-            '--accent': project.palette.energy,
-            '--chapter-surface': project.palette.surface,
-            '--chapter-ink': project.palette.ink,
-            '--chapter-scan': project.palette.scan,
-            '--chapter-warning': project.palette.warning,
-          } as React.CSSProperties}
         >
           <div className="project-caption station-caption">
             <p className="project-index">Project {String(index + 1).padStart(2, '0')}</p>
             <h2 data-split-title>{project.title}</h2>
             <p className="chapter-body">{project.subtitle}</p>
-            <div className="chapter-meta">
-              <span>技术栈：{project.palette.energy} / {project.palette.scan}</span>
+            <p className="project-description">{project.description}</p>
+            <div className="project-tags">
+              {project.tags.map((tag) => (
+                <span key={tag} className="project-tag">{tag}</span>
+              ))}
             </div>
           </div>
           <div className="lab-art-slot" data-station-line-node>
@@ -74,7 +67,7 @@ const TextLayer = forwardRef<HTMLDivElement>(function TextLayer(_, ref) {
 
       {/* Skills */}
       <section className="stage-chapter" data-station-caption data-chapter="skills">
-        <div className="skills-caption station-caption" style={{ '--accent': 'var(--theme-scan)' } as React.CSSProperties}>
+        <div className="skills-caption station-caption">
           <p className="chapter-eyebrow">Skills</p>
           <h2 data-split-title>技术栈</h2>
           <div className="skill-rail">
@@ -94,7 +87,7 @@ const TextLayer = forwardRef<HTMLDivElement>(function TextLayer(_, ref) {
 
       {/* Contact */}
       <section className="stage-chapter" data-station-caption data-chapter="contact">
-        <div className="contact-caption station-caption" style={{ '--accent': 'var(--theme-energy)' } as React.CSSProperties}>
+        <div className="contact-caption station-caption">
           <p className="chapter-eyebrow">Contact</p>
           <h2 data-split-title>联系</h2>
           <p className="chapter-body">
